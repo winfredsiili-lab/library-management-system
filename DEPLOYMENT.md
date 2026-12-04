@@ -62,7 +62,17 @@ _Fill this in as you deploy. Graders read the "Issues resolved" tables, so recor
 | Site still called the old API address after changing the variable | Vite reads variables at build time | Redeployed the client after changing `VITE_API_URL` |
 | _TODO_ | | |
 
-## 4. Production checklist
+## 4. Deployment Security and Maintenance
+
+- Keep production database credentials and JWT secrets in Render environment variables.
+- Never commit `.env` files, passwords, or private connection strings to GitHub.
+- Use a separate production database from development and testing.
+- Restrict `CLIENT_URL` to the approved deployed frontend origins.
+- Do not expose the librarian password in screenshots, Postman collections, or public documentation.
+- Back up important production data before making significant database changes.
+- Review deployment logs after each release and record recurring problems in this document.
+
+## 5. Production checklist
 
 - [ ] API URL opens; `GET /books` returns seeded books
 - [ ] Client loads; browser console has no CORS errors (`CLIENT_URL` matches exactly)
