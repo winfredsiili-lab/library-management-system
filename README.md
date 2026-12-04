@@ -2,7 +2,7 @@
 
 > A web app that makes books and study space easy to find and fairly shared — built as a capstone for **UN SDG 4: Quality Education**.
 
-**Live app:** https://library-management-system-ashen-chi-77.vercel.app · **Live API:** https://library-management-system-sdr6.onrender.com · **Demo video:** _TODO_
+**Live app:** https://library-management-system-gyv5ak6fo-win-818b.vercel.app · **Live API:** https://library-management-system-sdr6.onrender.com · **Demo video:** _TODO_
 
 ## The problem we solve
 
