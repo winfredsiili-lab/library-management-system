@@ -2,7 +2,7 @@
 
 > A web app that makes books and study space easy to find and fairly shared — built as a capstone for **UN SDG 4: Quality Education**.
 
-**Live app:** _TODO: client URL_ · **Live API:** _TODO: API URL_ · **Demo video:** _TODO_
+**Live app:** https://library-management-system-ashen-chi-77.vercel.app · **Live API:** https://library-management-system-sdr6.onrender.com · **Demo video:** _TODO_
 
 ## The problem we solve
 
@@ -41,13 +41,21 @@ _TODO (team): add one or two real-world sentences, e.g. which kind of library th
 | Layer | Tools |
 |---|---|
 | API | NestJS 11, TypeScript, Prisma 6, PostgreSQL, Passport JWT, bcrypt, class-validator, @nestjs/throttler |
-| Client | React, Vite, React Router, Context API + `useReducer` |
+| Client | React, Vite, React Router, Context API + `useReducer`, Tailwind CSS |
 | Testing | Jest (unit), Supertest (e2e) |
-| Hosting | _TODO: e.g. Render (API), Neon (DB), Vercel (client)_ |
+| Hosting | Render (API), Neon (PostgreSQL), Vercel (client) |
 
 ## Screenshots
 
 _TODO: add after Day 5 — home/search, book detail with reviews, reading list, borrow tracking, space booking (with conflict message), admin pages, mobile view._
+
+## Try the live app
+
+1. Open the live app link above.
+2. The API runs on a free server that sleeps when idle, so the **first load can take up to a minute**. Wait, then refresh once.
+3. Browse and search books without an account, or register a new patron account.
+4. To try the patron features with a ready-made account, log in with `patron@library.test` / `Patron12345!`.
+5. To see the librarian features, log in with `librarian@library.test` (ask the team for the password).
 
 ## Setup (local)
 
@@ -58,7 +66,7 @@ git clone <repo-url> && cd library-management-system
 
 # API
 cd api
-cp .env.example .env        # then fill in DATABASE_URL, JWT_SECRET, SEED_LIBRARIAN_PASSWORD
+cp .env.example .env        # fill in DATABASE_URL, JWT_SECRET, SEED_LIBRARIAN_PASSWORD, and CLIENT_URL=http://localhost:5173
 npm install                 # also runs `prisma generate`
 npx prisma migrate dev      # creates tables
 npx prisma db seed          # genres, books, spaces, demo users
@@ -74,6 +82,10 @@ npm run dev
 Generate a JWT secret: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
 
 Demo accounts (after seeding): `librarian@library.test` (password = your `SEED_LIBRARIAN_PASSWORD`) and `patron@library.test` / `Patron12345!`.
+
+## Fines and loans
+
+The loan period is 14 days. A book returned late is charged a fine of 50 KES for every started day late, calculated on the server.
 
 ## API documentation
 
