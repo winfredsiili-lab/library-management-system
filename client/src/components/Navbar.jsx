@@ -7,28 +7,80 @@ export default function Navbar() {
   const { count } = useReadingList();
   const navigate = useNavigate();
 
+  const linkClass = ({ isActive }) =>
+    `nav-link${isActive ? ' active' : ''}`;
+
   return (
     <header className="navbar">
-      <NavLink to="/" className="brand">📚 Community Library</NavLink>
-      <nav>
-        <NavLink to="/">Catalog</NavLink>
-        {user && <NavLink to="/spaces">Study spaces</NavLink>}
-        {user && <NavLink to="/my-activity">My activity</NavLink>}
-        <NavLink to="/reading-list">Reading list ({count})</NavLink>
-        {isLibrarian && <NavLink to="/admin/books">Admin: Books</NavLink>}
-        {isLibrarian && <NavLink to="/admin/borrow-requests">Admin: Requests</NavLink>}
-        {isLibrarian && <NavLink to="/admin/bookings">Admin: Bookings</NavLink>}
+      <NavLink to="/" className="brand">
+        <span className="brand-icon">📚</span>
+        <span>Community Library</span>
+      </NavLink>
+
+      <nav className="nav-links">
+        <NavLink to="/" className={linkClass} end>
+          Catalogue
+        </NavLink>
+
+        {user && (
+          <NavLink to="/spaces" className={linkClass}>
+            Study Spaces
+          </NavLink>
+        )}
+
+        {user && (
+          <NavLink to="/my-activity" className={linkClass}>
+            My Activity
+          </NavLink>
+        )}
+
+        <NavLink to="/reading-list" className={linkClass}>
+          Reading List <span className="nav-count">{count}</span>
+        </NavLink>
+
+        {isLibrarian && (
+          <NavLink to="/admin/books" className={linkClass}>
+            Admin: Books
+          </NavLink>
+        )}
+
+        {isLibrarian && (
+          <NavLink to="/admin/borrow-requests" className={linkClass}>
+            Admin: Requests
+          </NavLink>
+        )}
+
+        {isLibrarian && (
+          <NavLink to="/admin/bookings" className={linkClass}>
+            Admin: Bookings
+          </NavLink>
+        )}
       </nav>
+
       <div className="auth">
         {user ? (
           <>
-            <span className="muted">Hi, {user.name}</span>
-            <button className="btn small" onClick={() => { logout(); navigate('/'); }}>Log out</button>
+            <span className="user-greeting">
+              Hi, {user.name}
+            </span>
+            <button
+              className="btn small"
+              onClick={() => {
+                logout();
+                navigate('/');
+              }}
+            >
+              Log out
+            </button>
           </>
         ) : (
           <>
-            <NavLink to="/login">Log in</NavLink>
-            <NavLink to="/register" className="btn small">Sign up</NavLink>
+            <NavLink to="/login" className={linkClass}>
+              Log in
+            </NavLink>
+            <NavLink to="/register" className="btn small">
+              Sign up
+            </NavLink>
           </>
         )}
       </div>
